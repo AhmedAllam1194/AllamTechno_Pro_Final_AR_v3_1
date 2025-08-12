@@ -1,0 +1,24 @@
+
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AllamTechno — تسجيل الدخول</title><link rel="stylesheet" href="assets/style.css"/></head>
+<body><div class="center"><div class="card loginBox fadeIn">
+<div class="logoWrap"><img src="assets/logo.png" alt="AllamTechno"></div>
+<h1>AllamTechno</h1>
+<div class="sub">نظام إدارة شركات التوصيل — <b>برمجة: المهندس أحمد علام</b></div>
+<div style="margin-top:10px"></div>
+<label>اسم المستخدم</label>
+<input id="u" class="input" placeholder="Ahmedallam / Admin" value="Ahmedallam"/>
+<label style="margin-top:6px">كلمة المرور</label>
+<input id="p" type="password" class="input" placeholder="••••••"/>
+<div style="margin-top:10px"></div><button class="btn" id="loginBtn">دخول</button>
+<div class="footerNote">AllamTechno © 2025 — <span id="roleHint"></span></div>
+</div></div>
+<script>
+const creds={Ahmedallam:'5781829', Admin:'102030405060'};
+document.getElementById('loginBtn').addEventListener('click',()=>{
+  const u=document.getElementById('u').value.trim(), p=document.getElementById('p').value.trim();
+  if(creds[u]===p){ sessionStorage.setItem('AT_USER', u); location.href='splash.html'; }
+  else alert('بيانات الدخول غير صحيحة');
+});
+</script></body></html>

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AllamTechno — الرئيسية</title>
+<link rel="stylesheet" href="assets/style.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body onload="AllamApp.init()">
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logoSmall"><img src="assets/logo.png" alt="logo"></div>
+      <div class="name">AllamTechno</div>
+      <div class="by">نظام إدارة شركة توصيل</div>
+    </div>
+    <div class="menuTitle">القائمة</div>
+    <div class="nav">
+      <div class="item active">الرئيسية</div>
+
+      <div class="item">الطلبات</div>
+      <div class="sub">
+        <a href="#orders">إدارة الطلبات</a>
+        <a href="#assign">إسناد الطلبات</a>
+      </div>
+
+      <div class="item">السائقون</div>
+      <div class="sub">
+        <a href="#drivers">إدارة السائقين</a>
+        <a href="#shifts">جداول الشيفتات</a>
+        <a href="#perf">تتبع الأداء</a>
+      </div>
+
+      <div class="item">المركبات والصيانة</div>
+      <div class="sub">
+        <a href="#vehicles">إدارة المركبات</a>
+        <a href="#oil">تغيير الزيت</a>
+        <a href="#fuel">بنزين</a>
+        <a href="#general">صيانة عامة</a>
+      </div>
+
+      <div class="item">المحاسبة</div>
+      <div class="sub">
+        <a href="#moves">حركة الحسابات</a>
+        <a href="#contracts">العقود</a>
+        <a href="#invoices">الفواتير</a>
+      </div>
+
+      <div class="item">التقارير</div>
+      <div class="sub">
+        <a href="#today">تقرير اليوم</a>
+        <a href="#range">تقرير من/إلى</a>
+        <a href="#dperf">أداء السائقين</a>
+      </div>
+
+      <div class="item">الإعدادات</div>
+      <div class="sub">
+        <a href="#theme">الثيم والمظهر</a>
+      </div>
+
+      <div class="item devOnly">إعدادات المطوّر</div>
+      <div class="sub devOnly">
+        <a href="#backup">نسخ احتياطي</a>
+        <a href="#restore">استعادة بيانات</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div class="badge">مرحباً <b id="uName"></b> — <span id="roleBadg"></span></div>
+      <div class="actionsRow">
+        <button id="saveBtn" class="btn">حفظ البيانات</button>
+        <div class="bell">
+          <button class="bellBtn">🔔 إشعارات</button>
+          <div class="bellList">
+            <div class="row"><span class="ok">تم</span><div>تسليم الطلب #1003</div></div>
+            <div class="row"><span class="warn">قيد</span><div>طلب #1002 قيد الإسناد</div></div>
+            <div class="row"><span class="danger">متأخر</span><div>تذكير: صيانة المركبة ط-8888</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="card kpi"><div class="kIcon">🏁</div><div class="kVal"><div class="t">إجمالي الطلبات</div><div class="v" id="k_total">0</div></div></div>
+      <div class="card kpi"><div class="kIcon">✅</div><div class="kVal"><div class="t">تم التسليم</div><div class="v" id="k_delivered">0</div></div></div>
+      <div class="card kpi"><div class="kIcon">⚠️</div><div class="kVal"><div class="t">قيد التنفيذ</div><div class="v" id="k_assigned">0</div></div></div>
+      <div class="card kpi"><div class="kIcon">⏸️</div><div class="kVal"><div class="t">معلّق</div><div class="v" id="k_pending">0</div></div></div>
+      <div class="card kpi"><div class="kIcon">⭐</div><div class="kVal"><div class="t">أفضل سائق / نقاط</div><div class="v" id="k_best">—</div></div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card widget">
+        <div style="font-weight:800;margin:6px 0">مخطط الحالة (مُصغّر)</div>
+        <canvas id="statusChart" height="140"></canvas>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <a class="badge" href="#today">تقرير اليوم</a>
+          <a class="badge" href="#range">تقرير من/إلى</a>
+        </div>
+      </div>
+      <div class="card widget">
+        <div style="font-weight:800;margin:6px 0">الخريطة الماسـرة</div>
+        <div id="liveMap" style="height:260px;border-radius:12px;border:1px solid var(--line)"></div>
+      </div>
+    </div>
+
+    <section id="orders" style="margin-top:12px">
+      <div class="card widget">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:900">إدارة الطلبات</div>
+          <div class="filterRow">
+            <input id="ordersSearch" class="input search" placeholder="بحث سريع عن طلب/عميل/سائق">
+            <button id="ordersExport" class="btn">تصدير CSV</button>
+          </div>
+        </div>
+        <div id="ordersTbl" style="margin-top:6px"></div>
+      </div>
+    </section>
+
+    <section id="drivers" style="margin-top:12px">
+      <div class="card widget">
+        <div style="font-weight:900">إدارة السائقين</div>
+        <div id="driversTbl" style="margin-top:6px"></div>
+      </div>
+    </section>
+
+    <section id="moves" style="margin-top:12px">
+      <div class="card widget">
+        <div style="font-weight:900">حركة الحسابات</div>
+        <div id="movesTbl" style="margin-top:6px"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body></html>

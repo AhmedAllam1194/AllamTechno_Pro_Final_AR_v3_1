@@ -1,0 +1,13 @@
+
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AllamTechno — جاري الدخول</title><link rel="stylesheet" href="assets/style.css"/></head>
+<body><div class="center"><div class="card splashWrap fadeIn">
+<div class="logoWrap" style="width:96px;height:96px"><img src="assets/logo.png" alt="logo"></div>
+<h2 style="margin:8px 0 4px 0;text-align:center">أهلاً بك في <b>AllamTechno</b></h2>
+<div class="sub" style="text-align:center">سوف يتم الدخول الآن…</div>
+<div style="margin-top:10px;display:grid;place-items:center"><div style="width:28px;height:28px;border-radius:50%;border:3px solid #cbd5e1;border-left-color:#6366f1;animation:spin 1s linear infinite"></div></div>
+</div></div>
+<style>@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}</style>
+<script>setTimeout(()=>{ if(!sessionStorage.getItem('AT_USER')) location.href='login.html'; else location.href='index.html'; },3000);</script>
+</body></html>
